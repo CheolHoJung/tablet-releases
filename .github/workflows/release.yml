@@ -7,10 +7,11 @@ permissions:
   contents: write
 jobs:
   publish:
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Retrieve signed artifacts and check SHA-256
+      - name: Check release manifest and ZIP
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -18,7 +19,12 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/contents/release.json?ref=$GITHUB_SHA" --jq .content | base64 -d > manifest
           v=$(jq -er .version manifest)
           [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          for ext in zip sig; do
+          mode=$(jq -er 'if .signing == "production" then "production" elif .sig.parts then "legacy" else error("missing signing mode") end' manifest)
+          echo "mode=$mode" >> "$GITHUB_ENV"
+          echo "version=$v" >> "$GITHUB_ENV"
+          extensions=(zip)
+          if [[ "$mode" == legacy ]]; then extensions+=(sig); fi
+          for ext in "${extensions[@]}"; do
             file="Tablet-$v.$ext"
             while read -r id; do
               [[ "$id" =~ ^[0-9a-f]{40}$ ]]
@@ -28,7 +34,30 @@ jobs:
             [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
             echo "$hash  $file" | sha256sum -c -
           done
-          test "$(stat -c%s "Tablet-$v.sig")" = 384
           test "$(unzip -p "Tablet-$v.zip" release.version | tr -d '\r\n')" = "$v"
           jq -r .notes manifest > notes
+      - name: Sign verified package with the production key
+        if: env.mode == 'production'
+        shell: bash
+        env:
+          TABLET_SIGNING_KEY: ${{ secrets.TABLET_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ -n "$TABLET_SIGNING_KEY" ]] || { echo "Missing production signing key"; exit 1; }
+          expected=$(jq -er '.publicKeySha256' manifest)
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s' "$TABLET_SIGNING_KEY" | openssl pkey -pubout -out public.pem
+          actual=$(openssl pkey -pubin -in public.pem -outform DER | sha256sum | cut -d' ' -f1)
+          [[ "$actual" == "$expected" ]] || { echo "Signing key mismatch"; exit 1; }
+          printf '%s' "$TABLET_SIGNING_KEY" | openssl dgst -sha256 -sign /dev/stdin -out "Tablet-$version.sig" "Tablet-$version.zip"
+          unset TABLET_SIGNING_KEY
+          openssl dgst -sha256 -verify public.pem -signature "Tablet-$version.sig" "Tablet-$version.zip"
+      - name: Publish verified Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v="$version"
+          test "$(stat -c%s "Tablet-$v.sig")" = 384
           gh release create "v$v" "Tablet-$v.zip" "Tablet-$v.sig" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Tablet $v · Windows x64" --notes-file notes --latest
