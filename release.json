@@ -1,0 +1,26 @@
+{
+  "zip": {
+    "parts": [
+      "72311e17eaa4271318c8622f45cb52bd28436103",
+      "fc0fd4ec6be1ddf5cbae1e43dea4cb5f9ce5f6d8",
+      "6f3ff3ac417e45b385290a32cb459c99f666ac09",
+      "d061d7fb3b3458eb3aa5bb2f66e266e09290514f",
+      "521e2c779cb761691a34de845d0baebad8eb5d8e",
+      "b1181fc9216d83267767135dbe967e4adb48996e",
+      "9b79f582ee7f65de2a4e71d614e6bc970acea770",
+      "94519bae0e758e100900212ef2412f9698d16fe6",
+      "4462753d322342165f3eefcaf01f73cf5ae4928e",
+      "0cc9cf4a9352b6fe6064dfabea6e0bcf62915809",
+      "79b3fe3dd8b259d2b84bdaacbb8d8851c62e9fc8"
+    ],
+    "sha256": "e801d397d3ef733571003b7072772f70c1760aba6326f3f49ca38dd33cb358ca"
+  },
+  "sig": {
+    "parts": [
+      "a2dcd02cc2b866c60427abc0c6539d8179ade0c1"
+    ],
+    "sha256": "fb441c382f7d680340b83db5f4f284d8e45af53ee4ab207208fa437cbfa71151"
+  },
+  "version": "0.16.7",
+  "notes": "서판 창고의 칸별 호가와 탐험 보상 두 줄 인식을 지원합니다.\n\n**설치**\n\nTablet-0.16.7.zip을 풀고 Tablet.exe를 실행하세요. 관리자 권한을 요청합니다.\n\n**자동 업데이트**\n\n0.16.7부터 실행 시 GitHub에서 새 정식 버전을 확인합니다. 서명 및 자체 검사를 통과한 업데이트는 다음 실행 때 적용됩니다. 바로 적용하려면 Ctrl+F10 → 업데이트 확인을 이용하세요.\n\nZIP SHA-256 · e801d397d3ef733571003b7072772f70c1760aba6326f3f49ca38dd33cb358ca"
+}
