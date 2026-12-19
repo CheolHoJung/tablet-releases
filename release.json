@@ -1,8 +1,8 @@
 {
-  "version": "0.16.22",
+  "version": "0.16.23",
   "zip": {
     "parts": [
-      "417ffe00176dee07044680f8006a0c9d2962d932",
+      "2ad201ccb4607135dcc91acb1838b63f8b61a1d5",
       "fc0fd4ec6be1ddf5cbae1e43dea4cb5f9ce5f6d8",
       "6f3ff3ac417e45b385290a32cb459c99f666ac09",
       "d061d7fb3b3458eb3aa5bb2f66e266e09290514f",
@@ -12,15 +12,15 @@
       "94519bae0e758e100900212ef2412f9698d16fe6",
       "4462753d322342165f3eefcaf01f73cf5ae4928e",
       "0cc9cf4a9352b6fe6064dfabea6e0bcf62915809",
-      "c4ff22c0e38634497cb2f62ca0f99ad618f71476"
+      "0041d288454acc7d17d68fd531a6aa9dfb2b3736"
     ],
-    "sha256": "0706c9340f0bf80ce5fa1443b008ded45a0694275bcedeba4de739c0e4300381"
+    "sha256": "b12b2e98b6b27c3909ffcce291bdadba0705674fb07a9832a02903119229cbbe"
   },
   "sig": {
     "parts": [
-      "d35dde6aaf222e3efdeb70558f6c815accf5828b"
+      "014f6cb248d28a33e8bd8fa9b9eb95cd24675db2"
     ],
-    "sha256": "ed7c35beb5baf0373788779a0fc2d0c32ec757e0a379561f758f40b15855491a"
+    "sha256": "c68e0338342be9244a814e9ce040dc7ddff9edd14c65084f40dea79811abdd67"
   },
-  "notes": "### 혼합 화폐 호가 환산\n- 서로 다른 화폐로 등록된 호가는 해당 리그의 poe.ninja 환율로 카오스 환산 후 중앙값을 표시합니다. 단일 화폐 표시는 유지합니다.\n- 호가 근거에 원래 등록가와 환산값, 환율 시각을 표시합니다.\n- 필요한 환율이 없거나 24시간을 초과하면 환산 대표가를 보류합니다. 과거 혼합 호가도 현재 불러온 환율을 사용합니다.\n\nCtrl+F10 → 업데이트 확인\n\nZIP SHA-256 · 0706c9340f0bf80ce5fa1443b008ded45a0694275bcedeba4de739c0e4300381"
+  "notes": "### Esc로 창을 하나씩 닫기\n- 창고에서 개별검색을 닫으면 직전에 열었던 목록, 호가 근거 또는 대기열 탭으로 돌아갑니다.\n- 우측 패널을 닫고 마지막에 창고 배치를 닫습니다.\n- 고정 시세창도 Esc로 닫을 수 있습니다.\n\nCtrl+F10 → 업데이트 확인\n\nZIP SHA-256 · b12b2e98b6b27c3909ffcce291bdadba0705674fb07a9832a02903119229cbbe"
 }
