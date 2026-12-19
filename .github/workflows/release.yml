@@ -1,0 +1,34 @@
+name: Publish signed Tablet release
+on:
+  push:
+    branches: [main]
+    paths: [release.json]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Retrieve signed artifacts and check SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/release.json?ref=$GITHUB_SHA" --jq .content | base64 -d > manifest
+          v=$(jq -er .version manifest)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for ext in zip sig; do
+            file="Tablet-$v.$ext"
+            while read -r id; do
+              [[ "$id" =~ ^[0-9a-f]{40}$ ]]
+              gh api "repos/$GITHUB_REPOSITORY/git/blobs/$id" --jq .content | base64 -d >> "$file"
+            done < <(jq -r --arg k "$ext" '.[$k].parts[]' manifest)
+            hash=$(jq -er --arg k "$ext" '.[$k].sha256' manifest)
+            [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+            echo "$hash  $file" | sha256sum -c -
+          done
+          test "$(stat -c%s "Tablet-$v.sig")" = 384
+          test "$(unzip -p "Tablet-$v.zip" release.version | tr -d '\r\n')" = "$v"
+          jq -r .notes manifest > notes
+          gh release create "v$v" "Tablet-$v.zip" "Tablet-$v.sig" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Tablet $v · Windows x64" --notes-file notes --latest
