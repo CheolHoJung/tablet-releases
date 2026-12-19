@@ -1,26 +1,16 @@
 {
-  "version": "0.16.23",
+  "version": "0.16.25",
   "zip": {
     "parts": [
-      "2ad201ccb4607135dcc91acb1838b63f8b61a1d5",
-      "fc0fd4ec6be1ddf5cbae1e43dea4cb5f9ce5f6d8",
-      "6f3ff3ac417e45b385290a32cb459c99f666ac09",
-      "d061d7fb3b3458eb3aa5bb2f66e266e09290514f",
-      "521e2c779cb761691a34de845d0baebad8eb5d8e",
-      "b1181fc9216d83267767135dbe967e4adb48996e",
-      "9b79f582ee7f65de2a4e71d614e6bc970acea770",
-      "94519bae0e758e100900212ef2412f9698d16fe6",
-      "4462753d322342165f3eefcaf01f73cf5ae4928e",
-      "0cc9cf4a9352b6fe6064dfabea6e0bcf62915809",
-      "0041d288454acc7d17d68fd531a6aa9dfb2b3736"
+      "35e3b041fe4e8199ffd3b289fe0aeae521925aa9"
     ],
-    "sha256": "b12b2e98b6b27c3909ffcce291bdadba0705674fb07a9832a02903119229cbbe"
+    "sha256": "d5a9d3c3dec2e0e722418f2c48873b596ef82ff43305ff75cbafa3fc495af94f"
   },
   "sig": {
     "parts": [
-      "014f6cb248d28a33e8bd8fa9b9eb95cd24675db2"
+      "8dc030bfcbcfb3289d3f31ec400b254ad0d16291"
     ],
-    "sha256": "c68e0338342be9244a814e9ce040dc7ddff9edd14c65084f40dea79811abdd67"
+    "sha256": "af1d860f0e7094aecb8b74be3511993b1ce14d3f5d9fa537d956228e33e8996e"
   },
-  "notes": "### Esc로 창을 하나씩 닫기\n- 창고에서 개별검색을 닫으면 직전에 열었던 목록, 호가 근거 또는 대기열 탭으로 돌아갑니다.\n- 우측 패널을 닫고 마지막에 창고 배치를 닫습니다.\n- 고정 시세창도 Esc로 닫을 수 있습니다.\n\nCtrl+F10 → 업데이트 확인\n\nZIP SHA-256 · b12b2e98b6b27c3909ffcce291bdadba0705674fb07a9832a02903119229cbbe"
+  "notes": "### Tablet 개인용 업데이트\n- Ctrl + F9로 클릭 통과를 켜고 끕니다. 트레이에서도 해제할 수 있습니다.\n- 창고에 최저가와 다음 판매자의 호가를 표시합니다. 전체 조건이 일치하는 최근 개별 검색을 즉시 반영합니다.\n- 개인 시세는 PC에 저장합니다. 공식 거래소 조회, poe.ninja 시세 조회, GitHub 업데이트는 인터넷을 사용합니다.\n- v0.16.23 호환을 위해 node.exe와 hub.cjs는 내용이 없는 0바이트 파일입니다. 로컬 시세 서버를 실행하지 않습니다.\n- 이전 버전에서는 Ctrl + F10으로 업데이트를 확인하세요. 별도 테스트 빌드 v0.16.24를 사용했다면 새 ZIP을 별도 폴더에 풀고 기존 앱을 종료한 뒤 local-data 폴더를 복사하세요.\n\nZIP SHA-256 · d5a9d3c3dec2e0e722418f2c48873b596ef82ff43305ff75cbafa3fc495af94f"
 }
