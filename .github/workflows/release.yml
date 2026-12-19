@@ -1,63 +1,95 @@
-name: Publish signed Tablet release
+name: Publish Tablet from private Windows CI
 on:
   push:
     branches: [main]
     paths: [release.json]
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: tablet-production
+  cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
     steps:
-      - name: Check release manifest and ZIP
+      - name: Read reviewed release request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/contents/release.json?ref=$GITHUB_SHA" --jq .content | base64 -d > manifest
-          v=$(jq -er .version manifest)
-          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          mode=$(jq -er 'if .signing == "production" then "production" elif .sig.parts then "legacy" else error("missing signing mode") end' manifest)
-          echo "mode=$mode" >> "$GITHUB_ENV"
-          echo "version=$v" >> "$GITHUB_ENV"
-          extensions=(zip)
-          if [[ "$mode" == legacy ]]; then extensions+=(sig); fi
-          for ext in "${extensions[@]}"; do
-            file="Tablet-$v.$ext"
-            while read -r id; do
-              [[ "$id" =~ ^[0-9a-f]{40}$ ]]
-              gh api "repos/$GITHUB_REPOSITORY/git/blobs/$id" --jq .content | base64 -d >> "$file"
-            done < <(jq -r --arg k "$ext" '.[$k].parts[]' manifest)
-            hash=$(jq -er --arg k "$ext" '.[$k].sha256' manifest)
-            [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
-            echo "$hash  $file" | sha256sum -c -
-          done
-          test "$(unzip -p "Tablet-$v.zip" release.version | tr -d '\r\n')" = "$v"
+          jq -e '.source == "CheolHoJung/tablet" and (.version|test("^[0-9]+[.][0-9]+[.][0-9]+$")) and (.commit|test("^[0-9a-f]{40}$")) and (.sha256|test("^[0-9a-f]{64}$")) and ([.run,.artifact]|all(type=="number" and .>0 and floor==.))' manifest >/dev/null
           jq -r .notes manifest > notes
-      - name: Sign verified package with the production key
-        if: env.mode == 'production'
-        shell: bash
+          echo "version=$(jq -r .version manifest)" >> "$GITHUB_ENV"
+      - name: Fetch only the successful main build from tablet
+        env:
+          GH_TOKEN: ${{ secrets.TABLET_BUILD_READER }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GH_TOKEN" ]] || { echo "::error::Missing production TABLET_BUILD_READER"; exit 1; }
+          base=repos/CheolHoJung/tablet/actions
+          run=$(jq -r .run manifest)
+          artifact=$(jq -r .artifact manifest)
+          commit=$(jq -r .commit manifest)
+          gh api "$base/runs/$run" | jq -e --arg sha "$commit" '.head_sha==$sha and .head_branch=="main" and .event=="push" and .conclusion=="success" and .path==".github/workflows/windows.yml" and .head_repository.full_name=="CheolHoJung/tablet"' >/dev/null
+          gh api "$base/artifacts/$artifact" | jq -e --argjson run "$run" '.workflow_run.id==$run and .name=="tablet-windows" and .expired==false and .size_in_bytes<5000000' >/dev/null
+          gh api "$base/artifacts/$artifact/zip" > artifact.zip
+      - name: Verify ZIP hash and allowed release contents
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, zipfile
+          manifest=json.load(open("manifest"))
+          version=manifest["version"]
+          name=f"Tablet-{version}.zip"
+          with zipfile.ZipFile("artifact.zip") as a:
+              assert a.namelist()==[name] and a.getinfo(name).file_size<5000000
+              payload=a.read(name)
+          assert hashlib.sha256(payload).hexdigest()==manifest["sha256"]
+          pathlib.Path(name).write_bytes(payload)
+          static={"personal.mode":"8ABFB6A6CE34715BEA84B894F3D6390DE960C13538B648FA89F13F0ACB2666BC","catalog.json":"2E74C6AE64DFAC49415E1065DC93AA23998A53A3CA7218402B3786ED5F55F8A2","terms.txt":"16221D5861159503725ECA7885B427DE17F7BE8FC91E1723D80DF9C3083CED36"}
+          empty={"offers-1219.txt","market.txt","prices.txt","node.exe","hub.cjs"}
+          with zipfile.ZipFile(name) as z:
+              assert sorted(z.namelist())==sorted(set(static)|empty|{"release.version","Tablet.exe","Collector.exe"})
+              assert sum(f.file_size for f in z.infolist())<10000000
+              assert all(not z.read(f) for f in empty)
+              assert all(hashlib.sha256(z.read(f)).hexdigest().upper()==h for f,h in static.items())
+              assert z.read("release.version").decode("ascii").strip()==version
+              assert all(z.read(f).startswith(b"MZ") for f in ["Tablet.exe","Collector.exe"])
+              assert "BgIAAACkAABSU0ExAAwAAAEAAQCtMrMPE3uA4rYkSXrYfFHpoOF/pc3eUtjJnEcx1v3+ZtCsnD0631ITM+MKH3hL1lh48Pp06jnqSIKPvvOgiMZUsxcXBd7zBh5deu3C8JjfDl+hOLB7DM7q8TUvVmzugA6iJTX5ArC76oD1ZpfhK/l3cjAGFIROjChlUJrkl9f6Nl+A09DiRY9PQvxHS8IXu0Twn+4hm6amQH5oflZMIUEdydvLf0bhkcPHa3qkjrt72jKBv9WAMIwKSSlji2FEsCJE3WhFT3HrvS3MEgW89OyNxq3LaOvkneeMAMD6CQE/AS4tjK48p6UaEV35aNrwE3TjpAUL89/Hlce6K/cU+TD8RHbyTG1mT4Q0hVR8YyYxe9SAKTV2cb+OT79T/Ls5rfajixOA/BgNKPi1AvCC9WjkAajnAaFJTZTIRsb0p7aZOIK6KKdM6o/tJPEN5iwK/JSxKEPJbseeVajXi8hUTHwCjWTTICQeJRSWXxoZTEOX8IyHHagjfp/LmD7HPaBe8tk=".encode("utf-16le") in z.read("Tablet.exe")
+          PY
+      - name: Sign using the production key and verify against the desktop key
         env:
           TABLET_SIGNING_KEY: ${{ secrets.TABLET_SIGNING_KEY }}
         run: |
           set -euo pipefail
           umask 077
-          [[ -n "$TABLET_SIGNING_KEY" ]] || { echo "Missing production signing key"; exit 1; }
-          expected=$(jq -er '.publicKeySha256' manifest)
-          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          [[ -n "$TABLET_SIGNING_KEY" ]] || { echo "::error::Missing production signing key"; exit 1; }
           printf '%s' "$TABLET_SIGNING_KEY" | openssl pkey -pubout -out public.pem
+          expected=c1430935c6e8d2dbaa10aab437774da07e47417055dabdc1aa9756b9f89fd6a7
           actual=$(openssl pkey -pubin -in public.pem -outform DER | sha256sum | cut -d' ' -f1)
-          [[ "$actual" == "$expected" ]] || { echo "Signing key mismatch"; exit 1; }
+          [[ "$actual" == "$expected" ]] || { echo "::error::Signing key mismatch"; exit 1; }
           printf '%s' "$TABLET_SIGNING_KEY" | openssl dgst -sha256 -sign /dev/stdin -out "Tablet-$version.sig" "Tablet-$version.zip"
           unset TABLET_SIGNING_KEY
+          test "$(stat -c%s "Tablet-$version.sig")" = 384
           openssl dgst -sha256 -verify public.pem -signature "Tablet-$version.sig" "Tablet-$version.zip"
-      - name: Publish verified Windows release
+      - name: Publish and check both release downloads
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          v="$version"
-          test "$(stat -c%s "Tablet-$v.sig")" = 384
-          gh release create "v$v" "Tablet-$v.zip" "Tablet-$v.sig" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Tablet $v · Windows x64" --notes-file notes --latest
+          base="Tablet-$version"
+          gh release create "v$version" "$base.zip" "$base.sig" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Tablet $version · Windows x64" --notes-file notes --latest
+          mkdir checked
+          for ext in zip sig; do
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/v$version/$base.$ext" -o "checked/$base.$ext"
+            cmp "$base.$ext" "checked/$base.$ext"
+          done
+          openssl dgst -sha256 -verify public.pem -signature "checked/$base.sig" "checked/$base.zip"
