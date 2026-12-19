@@ -1,7 +1,8 @@
 {
+  "version": "0.16.8",
   "zip": {
     "parts": [
-      "72311e17eaa4271318c8622f45cb52bd28436103",
+      "ccda591fee5710e4117ce8eff1e0d6fbd7cc7e4a",
       "fc0fd4ec6be1ddf5cbae1e43dea4cb5f9ce5f6d8",
       "6f3ff3ac417e45b385290a32cb459c99f666ac09",
       "d061d7fb3b3458eb3aa5bb2f66e266e09290514f",
@@ -11,16 +12,15 @@
       "94519bae0e758e100900212ef2412f9698d16fe6",
       "4462753d322342165f3eefcaf01f73cf5ae4928e",
       "0cc9cf4a9352b6fe6064dfabea6e0bcf62915809",
-      "79b3fe3dd8b259d2b84bdaacbb8d8851c62e9fc8"
+      "ff44173158ee555af21f7c27b3c49788b5d2ddcd"
     ],
-    "sha256": "e801d397d3ef733571003b7072772f70c1760aba6326f3f49ca38dd33cb358ca"
+    "sha256": "ee879cad928d57561bf18332f8296942d54ab645de36cedc2670133da97e46c2"
   },
   "sig": {
     "parts": [
-      "a2dcd02cc2b866c60427abc0c6539d8179ade0c1"
+      "b6cd0c0617c5527b3de2a141c4fd3b63488a5619"
     ],
-    "sha256": "fb441c382f7d680340b83db5f4f284d8e45af53ee4ab207208fa437cbfa71151"
+    "sha256": "25e2b0c5cdd30d948fc97c380a4d3ee2600028f9539eb90325a897012f07e945"
   },
-  "version": "0.16.7",
-  "notes": "서판 창고의 칸별 호가와 탐험 보상 두 줄 인식을 지원합니다.\n\n**설치**\n\nTablet-0.16.7.zip을 풀고 Tablet.exe를 실행하세요. 관리자 권한을 요청합니다.\n\n**자동 업데이트**\n\n0.16.7부터 실행 시 GitHub에서 새 정식 버전을 확인합니다. 서명 및 자체 검사를 통과한 업데이트는 다음 실행 때 적용됩니다. 바로 적용하려면 Ctrl+F10 → 업데이트 확인을 이용하세요.\n\nZIP SHA-256 · e801d397d3ef733571003b7072772f70c1760aba6326f3f49ca38dd33cb358ca"
+  "notes": "### 창고 호가와 개별 조회 분리\n\n- Ctrl+F10 설정에서 계정명과 영문 리그를 저장하세요. 기존 설정은 유지됩니다.\n- 내 창고 호가에서 수동 목록과 Ctrl+V 붙여넣기 안내를 제거했습니다. 첫 동기화 후 전체 동기화와 자동 입고 확인을 사용할 수 있습니다.\n- 개별 서판은 게임에서 마우스를 올리고 Ctrl+F 또는 Ctrl+Shift+F로 조회하세요. 검색 버튼을 눌러야 거래소를 조회합니다.\n\n0.16.7 사용자는 설정에서 업데이트 확인을 누르세요. 처음 설치할 때는 Tablet-0.16.8.zip을 풀고 Tablet.exe를 실행하세요. 관리자 권한을 요청합니다.\n\nZIP SHA-256 · ee879cad928d57561bf18332f8296942d54ab645de36cedc2670133da97e46c2"
 }
