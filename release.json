@@ -1,16 +1,16 @@
 {
-  "version": "0.16.26",
-  "zip": {
-    "parts": [
-      "d83cb7dbb2e63c5ddf948cb79b6abb3e560d4edf"
-    ],
-    "sha256": "ce0c00ef8db5b5b91ff1e9f153f4eba10d49c4c38cd3ac9d5066055dc70945e7"
-  },
+  "version": "0.16.27",
   "sig": {
     "parts": [
-      "a8872ca9911d7f731ff901b53c23a72cf436d1a5"
+      "094fff4ca1b60172c2da494ec5bdd8be920b3c70"
     ],
-    "sha256": "b0ecbd7e6632a099489a32dda84a9ed572810acaee8cebbdbce72d34a31ecdc5"
+    "sha256": "0f437c32ad07823dd5db36ab1115dc0546403b4305ca3e2c018220c60d449c70"
   },
-  "notes": "### Tablet v0.16.26\n- Ctrl + F9로 클릭 통과를 켜면 오버레이를 유지한 채 아래 게임 창을 클릭할 수 있습니다. 다시 누르거나 트레이에서 해제하세요. 탐험 보상창에도 적용됩니다.\n- 오버레이와 수집기를 분리했습니다. 기존 설치 폴더의 local-data를 그대로 사용합니다.\n- 개인 시세 기록은 PC에 저장합니다. 공식 거래소, poe.ninja, GitHub 업데이트는 인터넷을 사용합니다.\n- v0.16.23 호환용 node.exe와 hub.cjs는 0바이트 빈 파일입니다.\n- v0.16.25에서 Ctrl + F10으로 업데이트할 수 있습니다. 별도 테스트 버전 v0.16.24는 수동 설치가 필요합니다.\n\nZIP SHA-256 · ce0c00ef8db5b5b91ff1e9f153f4eba10d49c4c38cd3ac9d5066055dc70945e7"
+  "zip": {
+    "parts": [
+      "15b517fbbe4f0b24f7b41447b21dae7354a677eb"
+    ],
+    "sha256": "f7b47ff2feeadd80c70e8b4811c28ca73aeefc9a5997ea1da87ace42a662dbab"
+  },
+  "notes": "### 창고 호가 고정\n- 창고 호가 상단의 **고정**을 누르면 빨간 테두리가 표시됩니다. Esc로 개별 검색창과 사이드패널을 닫아도 창고 배치는 유지됩니다.\n- **해제**를 누르면 다시 Esc로 닫을 수 있습니다. × 버튼은 고정 중에도 작동하며, 고정 설정은 재실행 후에도 유지됩니다.\n- 클릭 통과 기능과 전용 단축키, 트레이 메뉴를 제거했습니다. 나머지 단축키는 유지됩니다.\n- Ctrl + F10에서 업데이트를 확인하세요. 이전 버전 호환용 node.exe와 hub.cjs는 빈 파일입니다.\n\nZIP SHA-256 · f7b47ff2feeadd80c70e8b4811c28ca73aeefc9a5997ea1da87ace42a662dbab"
 }
