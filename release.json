@@ -1,16 +1,16 @@
 {
-  "version": "0.16.25",
+  "version": "0.16.26",
   "zip": {
     "parts": [
-      "35e3b041fe4e8199ffd3b289fe0aeae521925aa9"
+      "d83cb7dbb2e63c5ddf948cb79b6abb3e560d4edf"
     ],
-    "sha256": "d5a9d3c3dec2e0e722418f2c48873b596ef82ff43305ff75cbafa3fc495af94f"
+    "sha256": "ce0c00ef8db5b5b91ff1e9f153f4eba10d49c4c38cd3ac9d5066055dc70945e7"
   },
   "sig": {
     "parts": [
-      "8dc030bfcbcfb3289d3f31ec400b254ad0d16291"
+      "a8872ca9911d7f731ff901b53c23a72cf436d1a5"
     ],
-    "sha256": "af1d860f0e7094aecb8b74be3511993b1ce14d3f5d9fa537d956228e33e8996e"
+    "sha256": "b0ecbd7e6632a099489a32dda84a9ed572810acaee8cebbdbce72d34a31ecdc5"
   },
-  "notes": "### Tablet 개인용 업데이트\n- Ctrl + F9로 클릭 통과를 켜고 끕니다. 트레이에서도 해제할 수 있습니다.\n- 창고에 최저가와 다음 판매자의 호가를 표시합니다. 전체 조건이 일치하는 최근 개별 검색을 즉시 반영합니다.\n- 개인 시세는 PC에 저장합니다. 공식 거래소 조회, poe.ninja 시세 조회, GitHub 업데이트는 인터넷을 사용합니다.\n- v0.16.23 호환을 위해 node.exe와 hub.cjs는 내용이 없는 0바이트 파일입니다. 로컬 시세 서버를 실행하지 않습니다.\n- 이전 버전에서는 Ctrl + F10으로 업데이트를 확인하세요. 별도 테스트 빌드 v0.16.24를 사용했다면 새 ZIP을 별도 폴더에 풀고 기존 앱을 종료한 뒤 local-data 폴더를 복사하세요.\n\nZIP SHA-256 · d5a9d3c3dec2e0e722418f2c48873b596ef82ff43305ff75cbafa3fc495af94f"
+  "notes": "### Tablet v0.16.26\n- Ctrl + F9로 클릭 통과를 켜면 오버레이를 유지한 채 아래 게임 창을 클릭할 수 있습니다. 다시 누르거나 트레이에서 해제하세요. 탐험 보상창에도 적용됩니다.\n- 오버레이와 수집기를 분리했습니다. 기존 설치 폴더의 local-data를 그대로 사용합니다.\n- 개인 시세 기록은 PC에 저장합니다. 공식 거래소, poe.ninja, GitHub 업데이트는 인터넷을 사용합니다.\n- v0.16.23 호환용 node.exe와 hub.cjs는 0바이트 빈 파일입니다.\n- v0.16.25에서 Ctrl + F10으로 업데이트할 수 있습니다. 별도 테스트 버전 v0.16.24는 수동 설치가 필요합니다.\n\nZIP SHA-256 · ce0c00ef8db5b5b91ff1e9f153f4eba10d49c4c38cd3ac9d5066055dc70945e7"
 }
