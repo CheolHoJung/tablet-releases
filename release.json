@@ -1,9 +1,9 @@
 {
   "source": "CheolHoJung/tablet",
-  "commit": "1ed5f821e081c8a3b55bdf65e10f85df9aaef8fe",
-  "run": 51212379655,
-  "artifact": 17612064475,
-  "version": "0.16.83",
-  "sha256": "e9d94ca61636deda77eccbfdcb0537f3db92a9cbed2108015945c36da82112f0",
-  "notes": "사원·환영·의식·심연 주요 조합 보호, 사용 중인 서판 표시, 한국어 바알 등대 옵션 및 판매 기록 비교 개선.\n\nZIP SHA-256 · e9d94ca61636deda77eccbfdcb0537f3db92a9cbed2108015945c36da82112f0"
+  "commit": "7bb285c7f78390c08e6dd6f71cd4d54027b4dfa9",
+  "run": 51231875920,
+  "artifact": 17620467193,
+  "version": "0.16.84",
+  "sha256": "21c2b7a59e580177dd767d788d0aee37f3e64b5e352e277676b693599dcca00c",
+  "notes": "판매 완료 서판 내역 병합과 미리보기, 중복 방지 및 원본 백업. 대규모 보관함 상세 조회 간격 조정.\n\nZIP SHA-256 · 21c2b7a59e580177dd767d788d0aee37f3e64b5e352e277676b693599dcca00c"
 }
