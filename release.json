@@ -1,9 +1,9 @@
 {
   "source": "CheolHoJung/tablet",
-  "commit": "7bb285c7f78390c08e6dd6f71cd4d54027b4dfa9",
-  "run": 51231875920,
-  "artifact": 17620467193,
-  "version": "0.16.84",
-  "sha256": "21c2b7a59e580177dd767d788d0aee37f3e64b5e352e277676b693599dcca00c",
-  "notes": "판매 완료 서판 내역 병합과 미리보기, 중복 방지 및 원본 백업. 대규모 보관함 상세 조회 간격 조정.\n\nZIP SHA-256 · 21c2b7a59e580177dd767d788d0aee37f3e64b5e352e277676b693599dcca00c"
+  "commit": "a5df72a3dbddb232cb934d909530438f2d9ba75d",
+  "run": 51243483990,
+  "artifact": 17625676950,
+  "version": "0.16.85",
+  "sha256": "5d1de817df50c056ed615762d5255be3afafdf1033017e6d2b81343bc3da89f2",
+  "notes": "공통 옵션 1~2개로 묶어 검색하고 매물 전체 옵션을 PC에서 대조합니다. 탐험은 종류별 직접 동기화만 진행합니다. 판매 내역 병합과 대량 조회 간격 개선 포함.\n\nZIP SHA-256 · 5d1de817df50c056ed615762d5255be3afafdf1033017e6d2b81343bc3da89f2"
 }
